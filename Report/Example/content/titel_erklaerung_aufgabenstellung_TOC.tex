@@ -1,0 +1,72 @@
+\hypersetup{pageanchor=false}
+\pagestyle{empty}
+\pagenumbering{roman} 
+
+\begin{titlepage}
+\begin{flushright}
+ \includegraphics[width=0.5\textwidth]{ifpt.pdf}
+\end{flushright}
+  \begin{center}
+ 
+    {\Large \selectfont \bfseries \XThesis \par}
+      \end{center}
+      \begin{flushleft}
+    \vspace{5em}
+    
+    \begin{Large}    
+        \begin{tabularx}{\textwidth}{lX}
+      Name:& \Xauthor\\
+      \ &\ \\
+      Matr.-Nr.:& \XmatrNr\\
+      \ &\ \\
+      \ &\ \\
+      \ &\ \\
+      Topic:& \Xtitle\\
+\ &\ \\
+\ & {\large \XengTitle}\\
+    \end{tabularx}
+    \end{Large}
+
+    \vspace{8em}   
+   
+
+   
+    \begin{tabular}{ll}
+      First Examiner:    & \XfirstExaminer\\
+      Second Examiner:   & \XsecondExaminer\\
+      \ & \ \\
+      Supervisor:   & \XsecondExaminer\\
+    \end{tabular}
+    \par
+    \par    
+    \vspace{3em}
+    {\large  \  Hamburg, \today}
+  \end{flushleft}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\thispagestyle{empty}
+\clearpage
+
+
+\IfFileExists{content/Aufgabenstellung.pdf}
+            {\includepdf{content/Aufgabenstellung.pdf}}
+            {\typeout{content/Aufgabenstellung.pdf not found skipping...}}
+
+%\chapterWithoutNumberandtoc{Erkl"arung}
+\chapter*{Declaration}
+\thispagestyle{empty}
+\vspace{10 cm}
+I, \, \Xauthor \, ( \Xsubject \, student at Hamburg University of Technology, Student Number \, \XmatrNr), affirm in lieu of oath, that the present work has been written independently and no resources but the stated ones have been used. This work, in this or similar form, has not been handed to another examination board. \\
+\par
+\vspace{2 cm}
+Hamburg, \today
+
+\newpage
+\setstretch{1}
+\pagestyle{plain}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\newcounter{page2}
+\setcounter{page}{1} 
+\sectionnumbering{Roman} 
+\tableofcontents

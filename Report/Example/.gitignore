@@ -1,0 +1,16 @@
+#LaTeX
+!/document.tex
+/document.*
+/tmp/
+
+#generic
+/build/
+
+#eclipse
+/.project
+/.texlipse
+
+#pdf compression
+/pdfcompressor/compressor/im/
+/pdfcompressor/compressor/gs/
+/pdfcompressor/*-*/

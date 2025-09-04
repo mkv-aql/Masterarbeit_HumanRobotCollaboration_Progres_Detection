@@ -1,0 +1,12 @@
+		<h1 align="center">Possibly Critical Differences</h1>
+		<p align="center" style="color:red;">
+			Check following pages for dissimilarities!
+		</p>
+		<table>
+			<tr>
+				<th>Page No.</th>
+				<th>Difference<br>Metric</th>
+				<th>Original</th> 
+				<th>Compressed</th>
+				<th>Visual<br>Difference</th>
+			</tr>

@@ -1,0 +1,29 @@
+% enforce warnings if commands allready exist!!!
+\newcommand{\XThesis}{}
+\newcommand{\Xauthor}{}
+\newcommand{\XmatrNr}{}
+\newcommand{\XfirstExaminer}{}
+\newcommand{\XsecondExaminer}{}
+\newcommand{\Xtitle}{}
+\newcommand{\XengTitle}{}
+
+
+\def \XThesis			{Master Thesis}
+\def \Xauthor 			{JeanDoe}
+\def \XmatrNr 			{0x00}
+\def \XfirstExaminer 	{Prof. Dr.-Ing. Thorsten Schüppstuhl}
+\def \XsecondExaminer	{JohnDoe}
+\def \Xtitle			{FooBar}
+\def \XengTitle 		{FooBar}
+\def \Xsubject			{StudySubject}
+
+
+
+%PDF-Metadaten:
+\hypersetup{pdfinfo={
+  Title=\Xtitle,
+  Author=\Xauthor,
+%  Subject=bar,
+%  Keywords={foo,bar}
+	}
+}

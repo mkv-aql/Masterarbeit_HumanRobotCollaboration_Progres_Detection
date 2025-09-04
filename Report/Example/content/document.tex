@@ -1,0 +1,72 @@
+\chapter{Introduction}
+Template aus dem git-repository in \cite{ifpt-latex}.\\
+Ein Beispiel für Literaturverweise findet sich im letzten Satz. Folgend referenzieren wir die unten zu sehende Abbildung (\cref{template:fig}). In \cref{kapitel} folgt ein Blindtext in Esperanto und in \cref{zusammenfassung} ein Beispiel zu Tabellen. Alle Referenzen und Verweise wurden mit \verb$\cref{your:reference}$ erstellt und beinhalten automatisch die Art des Ziels (\emph{Abbildung, Tabelle, Kapitel, Abschnitt, ...}).
+
+\begin{figure}[th]
+    \centering
+    \includegraphics[width=0.85\linewidth]{template}
+    \caption{A sample image of our workshop}
+    \label{template:fig}
+\end{figure}
+
+\chapter{Chapter}
+\label{kapitel}
+At per labores ocurreret. Natum dicant molestiae at sed, luptatum eleifend adversarium eum te. Quo in ridens dolorem. Ne commune facilisi voluptaria est, aliquip scaevola ea mea, an inani salutandi constituto his.
+
+Eu vis pertinacia voluptaria, sed te cetero fuisset reprimique. Vix ut stet laoreet, ei magna perfecto nec. Est in habeo nullam, an nec nihil deleniti deserunt. Ad duo albucius tractatos principes, qui ne solum deserunt invenire. An eos phaedrum scribentur philosophia, eum ne populo pertinacia sententiae. Quo et aeque fabulas repudiare, at eam detracto qualisque vituperatoribus. Qui aliquip nusquam concludaturque ei.
+
+Odio officiis adipiscing in eum, an probo utroque concludaturque cum, dicunt dolores imperdiet ius ad. Ad vis summo deleniti offendit, everti labitur admodum cum ea, te vivendo perfecto praesent ius. Eripuit fabellas cu est, cu pro dicunt regione. Id quem sint inimicus sit, quo impetus percipit moderatius ne, sit sint commodo perpetua eu.
+
+Te nam viderer dissentiunt, eam postea theophrastus deterruisset at. Brute error salutatus eu vix. Euripidis comprehensam in sea, amet graecis alienum pri no, salutandi suavitate et mea. Cu reprimique scribentur ius, ne vim falli voluptua electram, duo semper lucilius dissentiet ut.
+
+\section{Section}
+Ne sea affert qualisque. Sea falli populo integre at, his brute dictas nostrum ad. Cu quo animal aliquip. Mei at alii suavitate, id mea mucius tacimates. Quo unum delicatissimi et. Eu option inimicus deseruisse usu, discere adipisci ut qui.
+
+Ne solum conclusionemque mel. Labore definitionem ne pri, an veritus incorrupte vel. Ut rebum integre eruditi mel. Velit audire id vim, mei id saepe oratio tritani, at sea cibo molestiae. Cibo detracto has et, est movet legendos contentiones te, ei nec altera habemus scripserit. At duo nihil soleat suscipit.
+
+Te exerci populo dolorem vim, an sed nulla petentium facilisis. Unum possim accusamus vel ad, ne dico oratio oblique sit. Vim epicuri theophrastus eu. Mea cu ferri falli, ex nihil adversarium sea. Dolor volutpat consequuntur mei ut, cu mea summo nulla, quo et tritani accommodare. Mel ad forensibus eloquentiam philosophia, nec quas comprehensam in. Et cum civibus praesent.
+
+Te pri saepe fabellas, per omnes aeterno dignissim ad. Sed libris docendi mnesarchum ei. Qui ocurreret evertitur ex, pro ne stet dicit prodesset. Et malis ullamcorper sed, vel te putent omnium, mel at altera perfecto ullamcorper. Ullum verear voluptaria ei per, noster iisque moderatius mei eu, sed etiam commune ut.
+
+
+\chapter{Summary}
+\label{zusammenfassung}
+Als letztes schauen wir uns in unserer "`Zusammenfassung"' \cref{zusammenfassung} eine Tabelle und deren Referenzierung an; es sei hierzu auf \cref{template:tab} verwiesen. Es ist die Platzierung der Beschriftungen für Abbildungen und Tabellen zu beachten. Im Tabellenbeispiel ist außerdem die exakte Platzierung des \verb$\label{template:tab}$ zu beachten. Andernfalls ist eine Referenzierung nicht sauber möglich - siehe Listing \ref{template:listing:tab}. \textbf{\emph{Listings} können nicht mit} \verb$\cref$ \textbf{genutzt werden}.
+
+\begin{lstlisting}[%
+        language=TeX,%
+        caption={LaTeX-Code von \cref{template:tab}},captionpos=b,label={template:listing:tab},%
+        linebackgroundcolor={\ifnum\value{lstnumber}>1\ifnum\value{lstnumber}<4\color{ifpt_green!35}\fi\fi},%
+    ]
+\begin{table}[th]
+    \caption{Some values in three columns. Rows 3-4 showing the basics of FizzBuzz-game}
+    \label{template:tab}
+    \centering
+    \begin{tabularx}{0.7\linewidth}{XXr}
+        \toprule
+            Description & Column 2 & Value \\
+        \cmidrule(lr){1-3}
+            Foo & NaN & NaN \\
+            Bar & some value & 1.23\\
+            Fizz & $n\%3 == 0$ & 6\\
+            Buzz & $n\%5 == 0$ & 10\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\end{lstlisting}
+
+\begin{table}[th]
+    \caption{Some values in three columns. Rows 3-4 showing the basics of FizzBuzz-game}
+    \label{template:tab}
+    \centering
+    \begin{tabularx}{0.7\linewidth}{XXr}
+        \toprule
+            Description & Column 2 & Value \\
+        \cmidrule(lr){1-3}
+            Foo & NaN & NaN \\
+            Bar & some value & 1.23\\
+            Fizz & $n\%3 == 0$ & 6\\
+            Buzz & $n\%5 == 0$ & 10\\
+        \bottomrule
+    \end{tabularx}
+\end{table}

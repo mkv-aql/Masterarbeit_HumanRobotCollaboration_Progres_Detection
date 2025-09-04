@@ -1,0 +1,317 @@
+{
+	"Task List for the worker": [
+		"Pick up the wooden plate and place it on top of the workbench",
+		"Measure and draw a line at 2 cm away from the short edge or the last line of holes \n Use square tool for line \n then mark 7 points on the line, first point 2 cm away from the edge \n then 1 cm between next 3 points \n then 4 cm between next 3 points",
+		"File one edge of the wooden plate",
+		"Cut some paper with cutting knife",
+        	"Take the hammer and the punch and mark the center point of the holes with the punch",
+		"Cut some paper using the scisscors",
+        	"Drill 3 holes with the 10 mm drill head",
+		"Assemble the angle connector \n use your hand \n nut on top of connector, head of bolt under the wood",
+		"Use the ratchet to tighten the nut",
+		"Use the screwdriver to screw a wood screw",
+		"Change the head of the drill for automatic screwdriving",
+        	"Use the drill to screw a wood screw",
+		"Assemble the angle connector \n use your hand \n nut on top of connector, head of bolt under the wood",
+		"Use the wrench to tighten the nut",
+		"Assemble the angle connector \n use your hand \n head of bolt on top of connector, nut under the wood",
+        	"Use the allen key to tighten up the bolt",
+        	"Take the square tool and measure the orthogonality of the angle connectors",
+		"Unscrew one of the nuts with wrench till some degree but not fully",
+		"Unscrew the rest with hand",
+		"Unscrew one wood screw with drill",
+		"Unscrew one wood screw with screwdriver",
+		"Unscrew one of the nuts with ratchet till some degree but not fully",
+		"Unscrew the rest with hand",
+		"Unscrew the allen key head bolt with allen key till some degree but not fully",
+		"Unscrew the rest with hand",
+		"Hammer 1 nail fully on a marked point \n another nail on another point, not fully",
+		"Take the caliper and measure the diameter of the holes",
+		"Take out the nail that is not fully nailed with plier",
+		"Change the head of the drill for drilling"
+	],
+	"Task list for the observer":{
+		"Pick up and place":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Release"
+		],
+		"Measure distance":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Move",
+			"Release",
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Move",
+			"Release",
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Move",
+			"Release"
+		],
+		"File":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Cutting knife": [
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Hammering punch":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Position",
+			"Apply Pressure",
+			"Position",
+			"Apply Pressure",
+			"Position",
+			"Apply Pressure",
+			"Position",
+			"Apply Pressure",
+			"Position",
+			"Apply Pressure",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Cutting scissors": [
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],		
+		"Drilling":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Position",
+			"Apply Pressure",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Screw hand 1":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure"
+		],
+		"Screw ratchet":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Screw screwdriver":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Change head 1":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Apply Pressure",
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure"
+		],
+		"Screw auto screwdriver":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Screw hand 2":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure"
+		],
+		"Screw wrench":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Screw hand 3":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure"
+		],
+		"Screw allen":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Measure ortho":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Position",
+			"Position",
+			"Move",
+			"Release"
+		],		
+		"Unscrew wrench":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Unscrew hand 1":[
+			"Reach",
+			"Grasp",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Unscrew auto screwdriver":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Unscrew screwdriver":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Unscrew ratchet":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Unscrew hand 2":[
+			"Reach",
+			"Grasp",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Unscrew allen":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Unscrew hand 3":[
+			"Reach",
+			"Grasp",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Hammer nails":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Measure diameter":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Position",
+			"Position",
+			"Move",
+			"Release"
+		],
+		"Plier take out":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure",
+			"Move",
+			"Release"
+		],
+		"Change head 2":[
+			"Reach",
+			"Grasp",
+			"Move",
+			"Apply Pressure",
+			"Reach",
+			"Grasp",
+			"Move",
+			"Position",
+			"Apply Pressure"
+		]
+	}
+}

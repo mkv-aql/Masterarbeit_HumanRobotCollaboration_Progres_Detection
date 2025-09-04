@@ -1,0 +1,32 @@
+Im Anhang finden sich in folgender Reihenfolge:
+\begin{itemize}
+  \item Foo
+  \item Bar
+\end{itemize}
+\vspace{5em}
+\begin{sloppypar}
+Auf der beigelegten DVD befinden sich:
+\begin{itemize}
+	\item Baz
+	\item Fuu
+\end{itemize}
+\end{sloppypar}
+\bigskip
+Die Verzeichnisstruktur ist wie folgt aufgebaut:
+\vspace{1ex}
+\renewcommand*\DTstylecomment{\normalfont\small}
+\renewcommand*\DTstyle{\normalfont\small}
+\dirtree{%
+.1 /.
+.2 Foolder LaTeX\DTcomment{Rohdaten und digitale Kopie der Arbeit\hspace{2em}}.
+.2 Barder.
+.3 Foo\DTcomment{Bar\hspace{2em}}.
+.4 Foo\DTcomment{Bar\hspace{2em}}.
+.2 FooBar.
+}
+
+
+
+%\includepdf[pages=-]{content/anhang/xxx.pdf}
+%\includepdf[pages={2,8,9,10}]{content/anhang/xxxx.pdf}
+

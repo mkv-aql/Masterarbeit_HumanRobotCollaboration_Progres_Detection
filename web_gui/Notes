@@ -1,0 +1,11 @@
+
+
+Simulator section:
+param1: Number of fals positive actions
+param2: probability noise %
+param3: Overlap %
+param4: Minimum delay time
+param5: Maximum delay time
+param6: simulator run time
+param7: print steps
+param8: print steps delay time

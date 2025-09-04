@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Web App</title>
+    <!-- Bootstrap CSS -->
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"> -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+// EXAMPLE TRIGGER BUTTON WITH OUTPUT FUNCTION ------------------------------------------------------------------ START
+        async function triggerFunction() {
+            const response = await fetch('/trigger_function', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const result = await response.json();
+            document.getElementById("triggerFunction_result").innerText = result.message;
+        }
+// EXAMPLE TRIGGER BUTTON WITH OUTPUT FUNCTION -------------------------------------------------------------------- END
+
+// SELECT JSON FILE FROM DROP DOWN MENU ------------------------------------------------------------------------- START
+        async function fetchJSONList() {
+            const selectedFile = document.getElementById("jsonSelect").value;
+
+            const response = await fetch('/json_file_list', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ filename: selectedFile })
+            });
+
+
+        }
+
+        async function refreshChecklistDIV() {
+            const response = await fetch('/refresh_checklist_div');
+            const html = await response.text();
+            document.getElementById("checklist-container").innerHTML = html;
+        }
+
+
+//  SELECT JSON FILE FROM DROP DOWN MENU -------------------------------------------------------------------------- END
+
+// OLD VERSION DATA STREAMER ------------------------------------------------------------------------------------ START
+        async function generateTaskList() {
+            const response = await fetch('/generate_task_list', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+            const result = await response.json();
+            if (result.error) {
+                alert(result.error);
+                return;
+            }
+
+            document.getElementById("random_primitives_input").innerHTML = "";
+            let index = 0;
+
+            function displayNextElement() {
+                if (index < result.primitives.length) {
+                    const newElement = document.createElement("p");
+                    newElement.innerText = result.primitives[index];
+                    document.getElementById("random_primitives_input").appendChild(newElement);
+                    index++;
+                    setTimeout(displayNextElement, 3000);
+                }
+            }
+
+            displayNextElement();
+        }
+// OLD VERSION DATA STREAMER -------------------------------------------------------------------------------------- END
+
+
+// EXAMPLE STATIC MATPLOTLIB PLOT  ------------------------------------------------------------------------------ START
+        function refreshPlot() {
+            document.getElementById("plot_1_static").src = "/static_plot?" + new Date().getTime();
+        }
+// EXAMPLE STATIC MATPLOTLIB PLOT  -------------------------------------------------------------------------------- END
+
+
+// EXAMPLE ANIMATED MATPLOTLIB PLOT  ---------------------------------------------------------------------------- START
+        function refreshPlot_2_animated() {
+            document.getElementById("plot_2_animated").src = "/animated_plot?" + new Date().getTime();
+        }
+
+        window.onload = function () {
+            setInterval(refreshPlot_2_animated, 3000);
+        };
+// EXAMPLE ANIMATED MATPLOTLIB PLOT  ------------------------------------------------------------------------------ END
+
+// DISPLAY OBJECTIVES CHECKLIST ----------------------------------------------------------------------------------- START
+        async function updateObjectiveTask(taskId, checkbox) {
+                    const isChecked = checkbox.checked;
+
+                    const response = await fetch('/update_objective_checklist', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: taskId, done: isChecked })
+                    });
+
+                    const result = await response.json();
+                    console.log(result.message);
+        }
+// DISPLAY OBJECTIVES CHECKLIST ----------------------------------------------------------------------------------- END
+
+// AUTOSCROLL TO LATEST OUTPUT (OLD DATA STREAMER) --------------------------------------------------------------- START
+        function scrollToBottom() {
+                  const div = document.getElementById("random_primitives_input");
+                  div.scrollTop = div.scrollHeight;
+        }
+// AUTOSCROLL TO LATEST OUTPUT (OLD DATA STREAMER) ---------------------------------------------------------------- END
+    </script>
+
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center" style="color:red;">TITLE</h1>
+        <p class="text-center" style="color:blue;">text example.</p>
+        <form onsubmit="event.preventDefault(); submitForm();" class="mt-4">
+            <div class="mb-3">
+                <label for="name" class="form-label">Enter your name:</label>
+                <input type="text" id="name" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+
+        <form action="/input_example" method="post">
+            <label for="input_number">Enter a number:</label>
+            <input type="number" id="input_number" name="input_number" required>
+            <button type="submit">Submit number</button>
+        </form>
+
+        <p id="response" class="mt-3 text-success"></p>
+
+<!------------------------- EXAMPLE TRIGGER BUTTON WITH OUTPUT FUNCTION -------------------------------------START -->
+        <button onclick="triggerFunction()" class="btn btn-primary mt-3">Trigger Function</button>
+        <p id="triggerFunction_result" class="mt-3 text-success" style="color:grey"></p>
+<!------------------------- EXAMPLE TRIGGER BUTTON WITH OUTPUT FUNCTION  --------------------------------------END -->
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/text">Simple Text Page</a></li>
+            <li><a href="/random_number">Random Number API (JSON)</a></li>
+        </ul>
+
+<!------------------------- EXAMPLE STATIC MATPLOTLIB PLOT  -------------------------------------------------START -->
+        <h2>Matplotlib Plot Example</h2>
+        <button onclick="refreshPlot()">Generate Plot</button>
+        <img id="plot_1" src="/static_plot" alt="Static Plot" width="600">
+<!------------------------- EXAMPLE STATIC MATPLOTLIB PLOT  ---------------------------------------------------END -->
+
+<!------------------------- EXAMPLE ANIMATED MATPLOTLIB PLOT  -----------------------------------------------START -->
+        <br><br>
+        <img id="plot_2_animated" src="/animated_plot" alt="Animated Plot" width="600">
+<!------------------------- EXAMPLE ANIMATED MATPLOTLIB PLOT  -------------------------------------------------END -->
+
+
+<!-- ------------------------ ENTRIES AND FUNCTION EXAMPLE --------------------------------------------------START -->
+        <h1>Example Form</h1>
+        <!-- <form method="POST" action="/example_function_get_entries">, This will go to the example_function_get_entries page-->
+    <form method="POST" action="/">
+        <!-- Text input -->
+        <label for="string">Name:</label>
+        <input type="text" id="string" name="string" required><br><br>
+
+        <!-- Number input -->
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" min="0"required><br><br>
+
+        <!-- Checkbox -->
+        <label for="subscribe">Subscribe to newsletter:</label>
+        <input type="checkbox" id="subscribe" name="subscribe" value="yes"><br><br>
+
+        <!-- Submit button -->
+        <button type="submit">Submit</button>
+    </form>
+
+
+        {% if result_example %}
+        <div class="result_example">
+            <h2>Result</h2>
+            <p>{{ result_example }}</p>
+        </div>
+    {% endif %}
+
+    {% if reversed_name %}
+        <div class="reversed_example">
+            <h2>Reversed Name</h2>
+            <p>{{ reversed_name }}</p>
+        </div>
+    {% endif %}
+<!-- ------------------------ ENTRIES AND FUNCTION EXAMPLE ENDS ---------------------------------------------END -->
+
+<!-- ------------------------ THE REAL WORK ---------------------------------------------------------------START -->
+<!-- ------------------------ THE REAL WORK ---------------------------------------------------------------START -->
+<!-- ------------------------ THE REAL WORK ---------------------------------------------------------------START -->
+        <!-- LIVE CAM _______________________________________________________________-->
+        <h1 style="color:red;">LIVE CAM</h1>
+        <label>Live camera will be displayed heer</label><br><br><br><br><br><br>
+
+
+        <!-- SIMULATOR _______________________________________________________________-->
+        <h1 style="color:red;">SIMULATOR SETUP</h1>
+        <!-- Simulator setting image guide ____________________________________________________________________--->
+        <img src="{{ url_for('static', filename='images/Simulator_setup_image_guide.jpg') }}" alt="setup guide" width="600">
+
+        <!-- Simulation settings -->
+        <h2>Simulator settings:</h2>
+        <form onsubmit="event.preventDefault(); submitForm();" class="mt-4">
+            <label for="param1">Number of false positive actions (False "Detected" action primitives):</label>
+            <input type="number" id="param1" value="3" min="0" max="10"><br>
+
+            <label for="param2">Probability noise % (Higher = probability of false positive is higher):</label>
+            <input type="number" id="param2" value="10" min="0" max="30"><br>
+
+            <label for="param3">Overlap % (Higher = probability of false positive becoming higher than true positive):</label>
+            <input type="number" id="param3" value="10" min="0" max="30"><br>
+
+            <label for="param4">Minimum delay time (minimum random time when actions are "detected"):</label>
+            <input type="number" id="param4" value="2" min="0" max="20"><br>
+
+            <label for="param5">Maximum delay time (maximum random time when actions are "detected"):</label>
+            <input type="number" id="param5" value="5" min="0" max="20"><br><br>
+
+            <label for="param6">Simulator runtime (0 = infinte):</label>
+            <input type="number" id="param6" value="0" min="0" max="1000"><br>
+
+            <label for="param7">Print steps into console (Displays the steps of lists in the app console):</label>
+            <input type="checkbox" id="param7" value=""><br>
+
+            <label for="param8">Print steps Delay (delays the prints in the console):</label>
+            <input type="number" id="param8" value="0.5" min="0" max="5", step="0.5"><br><br>
+
+            <button type="submit">Update parameters</button><br><br>
+        </form>
+
+<!-- SELECTING JSON FILE FROM DROP DOWN MENU _________________________________________________________________START--->
+        <!-- Input primitive actions, select json file dropdown -->
+        <label for="jsonSelect">Select JSON File: (Task Objectives)</label>
+        <select id="jsonSelect">
+            {% for file in files %}
+                <option value="{{ file }}">{{ file }}</option>
+            {% endfor %}
+        </select>
+        <button onclick="fetchJSONList();refreshChecklistDIV()">Display Task Objectives</button><br><br>
+<!-- SELECTING JSON FILE FROM DROP DOWN MENU ___________________________________________________________________END--->
+
+<!-- DISPLAY OBJECTIVES CHECKLIST ____________________________________________________________________________START--->
+        <!-- Task Objectives checklist -->
+        <div id="checklist-container" class="checklist-container">
+            <!--
+            <h1>Task Checklist</h1>
+            {% for task in checklist %}
+                <div class="task">
+                    <label>
+                        <input
+                          type="checkbox"
+                          {% if task.done %}checked{% endif %}
+                          onchange="updateObjectiveTask({{ task.id }}, this)"
+                        >
+                        {{ task.task }}
+                    </label>
+                </div>
+            {% endfor %}
+            -->
+            {% include 'checklist_snippet.html' %}
+        </div>
+<!-- DISPLAY OBJECTIVES CHECKLIST ______________________________________________________________________________END--->
+
+        <!-- RUN SIMULATOR ____________________________________________________________________________________--->
+        <h1 style="color:red;">RUN SIMULATOR</h1>
+
+
+        <!-- data streamer -->
+        <br><br>
+        <button onclick="dataStream()">Start Simulator V2 (NEW)</button>
+        <div id="outputDataStream" style="margin-top: 20px; font-size: 18px;" class="scrollable-output">
+        <p id="data_streamer" class="mt-3 text-success"></p><br>
+
+        </div>
+
+        <!-- old version data streamer -->
+        <br><br>
+        <button onclick="generateTaskList()">Generate Task List (Simulator V1 OLD)</button>
+        <div class="scrollable-output" style="margin-top: 20px; font-size: 18px;">
+        <p id="random_primitives_input"  class="mt-3 text-success"></p><br>
+        </div>
+
+        <!-- LISTENER _______________________________________________________________-->
+        <h1 style="color:red;">LISTENER</h1>
+        <!-- Track Task list -->
+        <h3>This will run the listener module, then it will standby and wait for incoming detected primitve actions</h3>
+        <button onclick="record_task_list()">Activate Listener</button>
+        <label for="record_primitives_input">Listener's received primitive actions:</label>
+        <p id="record_primitives_input" class="scrollable-output"></p>
+
+        <!-- DETECTION _______________________________________________________________-->
+        <h1 style="color:red;">DETECTION RESULT</h1>
+        <!-- Track Task list -->
+        <h3>This will show the Task that was detected and the Objective that resulted from the Tasks</h3>
+        <button onclick="selectMethod1()">Method 1</button>
+        <button onclick="selectMethod2()">Method 2</button>
+        <button onclick="selectMethod3()">Method 3</button>
+        <br><br><button onclick="actionDetection()">Display backend</button>
+        <p id="actionDetection" class="scrollable-output"></p>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

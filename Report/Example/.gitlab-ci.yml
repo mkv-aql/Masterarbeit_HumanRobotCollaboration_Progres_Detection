@@ -1,0 +1,33 @@
+stages:
+  - build
+
+
+texlive:
+  stage: build
+  image:
+    name: collaborating.tuhh.de:5005/bitmeal/docker_latex
+    entrypoint: [""]
+  before_script:
+    - source /root/.ashrc
+  script:
+    # reset and select nearby repository on first download and update tlmgr itself
+    - tlmgr option repository ctan && tlmgr update --self
+    # install known packages from template
+    - tlmgr install koma-script lm ec babel-german csquotes etoolbox setspace caption booktabs placeins germbib float pdfpages eso-pic acronym bigfoot xstring subfig cleveref xcolor microtype dirtree
+    - itex pdflatex -interaction=nonstopmode -halt-on-error document.tex && pdflatex document.tex && biber document.bcf && pdflatex document.tex
+    - cp document.pdf template.pdf
+  artifacts:
+    expire_in: 10 yrs
+    paths:
+      - template.pdf
+
+miktex:
+  image:
+    name: miktex/miktex:latest
+  stage: build
+  script:
+    # reset and select nearby repository on first download, sync package db
+    - mpm --pick-repository-url && mpm --update-db
+    # update packages and tools
+    - mpm --upgrade --package-level=basic && mpm --verify && mpm --update && mpm --admin --update
+    - pdflatex document.tex && pdflatex document.tex && biber document.bcf && pdflatex document.tex

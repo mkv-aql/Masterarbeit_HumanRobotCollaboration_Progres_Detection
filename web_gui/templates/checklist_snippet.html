@@ -1,0 +1,13 @@
+<h1>Task Checklist</h1>
+            {% for task in checklist %}
+                <div class="task">
+                    <label>
+                        <input
+                          type="checkbox"
+                          {% if task.done %}checked{% endif %}
+                          onchange="updateObjectiveTask({{ task.id }}, this)"
+                        >
+                        {{ task.task }}
+                    </label>
+                </div>
+            {% endfor %}

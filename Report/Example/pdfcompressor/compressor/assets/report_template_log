@@ -1,0 +1,7 @@
+<h2 align="center">ghostscript log</h2>
+<p align="center" style="color:red;">
+	gs generated errors! review the errors and your file!
+	<br>
+	visual comparison below the log (if any)!
+</p>
+<div align="left" style="padding: 10px;background-color: #f1f1f1;font-family:'Lucida Console', Monaco, monospace;border: 1px solid gray;">
